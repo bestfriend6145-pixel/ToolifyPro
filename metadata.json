@@ -1,0 +1,6 @@
+{
+  "name": "ToolifyPro – Free Online Tools",
+  "description": "Free, fast, secure and easy-to-use browser-based online tools for text, images, PDFs, calculations, and web development.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

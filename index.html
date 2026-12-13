@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ToolifyPro – Free Online Tools for Text, Image, PDF &amp; Dev</title>
+    <meta
+      name="description"
+      content="Free, fast, secure and easy-to-use online tools for everyday tasks. Convert images, merge PDFs, format JSON, calculate BMI, generate QR codes, and more."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ToolifyPro" />
+    <meta property="og:title" content="ToolifyPro – Free Online Tools for Text, Image, PDF &amp; Dev" />
+    <meta
+      property="og:description"
+      content="Free, fast, secure and easy-to-use online tools for everyday tasks. Process files privately right in your browser with zero registration."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ToolifyPro – Free Online Tools for Text, Image, PDF &amp; Dev" />
+    <meta
+      name="twitter:description"
+      content="Free, fast, secure and easy-to-use online tools for everyday tasks. Process files privately right in your browser with zero registration."
+    />
+    <meta name="theme-color" content="#6D28D9" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ToolifyPro",
+        "alternateName": "ToolifyPro – Free Online Tools",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "description": "Free, fast, secure and easy-to-use browser-based online tools for text, images, PDFs, calculators, and developer utilities.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('toolifypro_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-purple-200 selection:text-purple-950 dark:selection:bg-purple-900/60 dark:selection:text-purple-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
