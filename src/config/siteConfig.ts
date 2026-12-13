@@ -83,11 +83,11 @@ export const siteConfig = {
   },
 
   /**
-   * Optional Service Worker configuration (disabled by default during local preview).
-   * Attached worker script path: /assets/aistudio/sw__1__0ea71917.js
+   * Monetization Service Worker configuration
+   * Attached worker script path: /assets/aistudio/sw__2__221e90ee.js
    */
   monetizationServiceWorker: {
-    enabled: false,
-    scriptPath: '/assets/aistudio/sw__1__0ea71917.js',
+    enabled: true,
+    scriptPath: '/assets/aistudio/sw__2__221e90ee.js',
   },
 };
