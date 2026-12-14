@@ -36,7 +36,7 @@ export default function App() {
       'serviceWorker' in navigator
     ) {
       navigator.serviceWorker
-        .register(siteConfig.monetizationServiceWorker.scriptPath)
+        .register(siteConfig.monetizationServiceWorker.rootPath)
         .catch(() => {
           // ignore registration errors in unsupported contexts
         });

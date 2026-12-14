@@ -84,10 +84,11 @@ export const siteConfig = {
 
   /**
    * Monetization Service Worker configuration
-   * Attached worker script path: /assets/aistudio/sw__2__221e90ee.js
+   * Attached worker script path: /assets/aistudio/sw_8b40e596.js
    */
   monetizationServiceWorker: {
     enabled: true,
-    scriptPath: '/assets/aistudio/sw__2__221e90ee.js',
+    rootPath: '/sw.js',
+    scriptPath: '/assets/aistudio/sw_8b40e596.js',
   },
 };
