@@ -83,6 +83,18 @@ export const siteConfig = {
   },
 
   /**
+   * Native Banner Advertisement configuration
+   * Change `placement` to move it to another single-instance slot (e.g. 'footerBanner', 'headerBanner', 'homepageMiddle')
+   * or set `enabled: false` to disable it.
+   */
+  nativeBanner: {
+    enabled: true,
+    placement: 'footerBanner' as AdPlacementKey,
+    scriptSrc: 'https://bicea.org/21/af3e89f2f7c4e9edb09bcf7ed52632cb',
+    containerId: 'container-af3e89f2f7c4e9edb09bcf7ed52632cb',
+  },
+
+  /**
    * Monetization Service Worker configuration
    * Attached worker script path: /assets/aistudio/sw_8b40e596.js
    */

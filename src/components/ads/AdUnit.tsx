@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { AdPlacementKey, siteConfig } from '../../config/siteConfig';
+import { NativeBannerAd } from './NativeBannerAd';
 
 interface AdUnitProps {
   placement: AdPlacementKey;
@@ -13,7 +14,7 @@ declare global {
 }
 
 export function AdUnit({ placement, className = '' }: AdUnitProps) {
-  const { adsense } = siteConfig;
+  const { adsense, nativeBanner } = siteConfig;
   const slot = adsense.slots[placement];
   const adPushedRef = useRef(false);
 
@@ -21,6 +22,11 @@ export function AdUnit({ placement, className = '' }: AdUnitProps) {
     adsense.enabled &&
     adsense.publisherId &&
     !adsense.publisherId.includes('XXXX');
+
+  const isNativeBannerSlot =
+    !isLiveConfigured &&
+    nativeBanner.enabled &&
+    nativeBanner.placement === placement;
 
   useEffect(() => {
     if (!isLiveConfigured || adPushedRef.current) return;
@@ -45,6 +51,18 @@ export function AdUnit({ placement, className = '' }: AdUnitProps) {
       // AdSense script not yet initialized or blocked by user extension
     }
   }, [isLiveConfigured, adsense.publisherId]);
+
+  if (isNativeBannerSlot) {
+    return (
+      <NativeBannerAd
+        scriptSrc={nativeBanner.scriptSrc}
+        containerId={nativeBanner.containerId}
+        label={slot.label}
+        minHeightClass={slot.minHeightClass}
+        className={className}
+      />
+    );
+  }
 
   if (!isLiveConfigured && !adsense.showMarkedAdSpacesWhenDisabled) {
     return null;
