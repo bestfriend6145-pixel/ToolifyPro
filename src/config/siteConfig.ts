@@ -36,7 +36,7 @@ export const siteConfig = {
    */
   adsense: {
     enabled: false,
-    publisherId: 'ca-pub-XXXXXXXXXXXXXXXX',
+    publisherId: 'ca-pub-6934567114228114',
     showMarkedAdSpacesWhenDisabled: true,
     slots: {
       headerBanner: {
