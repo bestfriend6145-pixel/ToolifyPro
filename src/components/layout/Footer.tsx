@@ -88,6 +88,22 @@ export function Footer() {
             <ul className="mt-3 space-y-2.5 text-sm">
               <li>
                 <Link
+                  to="/blog"
+                  className="text-slate-600 transition-colors hover:text-purple-700 dark:text-slate-400 dark:hover:text-purple-300"
+                >
+                  Blog
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/admin"
+                  className="text-slate-600 transition-colors hover:text-purple-700 dark:text-slate-400 dark:hover:text-purple-300"
+                >
+                  Blog Admin
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/about"
                   className="text-slate-600 transition-colors hover:text-purple-700 dark:text-slate-400 dark:hover:text-purple-300"
                 >
@@ -137,6 +153,10 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-4">
             <Link to="/tools" className="hover:text-purple-700 dark:hover:text-purple-300">
               All {TOOLS_LIST.length} Tools
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link to="/blog" className="hover:text-purple-700 dark:hover:text-purple-300">
+              Blog
             </Link>
             <span aria-hidden="true">·</span>
             <a href="/sitemap.xml" className="hover:text-purple-700 dark:hover:text-purple-300">

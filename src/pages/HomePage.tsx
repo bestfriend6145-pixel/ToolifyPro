@@ -1,7 +1,8 @@
 import { ArrowRight, ChevronDown, Search, ShieldCheck, Sparkles, X, Zap } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AdUnit } from '../components/ads/AdUnit';
+import { ArticleCard } from '../components/blog/ArticleCard';
 import { ToolCard } from '../components/common/ToolCard';
 import { ToolIcon } from '../components/common/ToolIcon';
 import { SeoHead } from '../components/seo/SeoHead';
@@ -11,6 +12,8 @@ import {
   TOOL_CATEGORIES,
   TOOLS_LIST,
 } from '../data/toolsRegistry';
+import { fetchPublishedArticles } from '../services/blogService';
+import { BlogArticle } from '../types/blog';
 
 const HOMEPAGE_FAQS = [
   {
@@ -44,6 +47,17 @@ export function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<'all' | CategoryId>('all');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [latestArticles, setLatestArticles] = useState<BlogArticle[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetchPublishedArticles(3).then((res) => {
+      if (active) setLatestArticles(res.articles);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const popularTools = useMemo(() => TOOLS_LIST.filter((t) => t.isPopular), []);
   const recentTools = useMemo(() => TOOLS_LIST.filter((t) => t.isRecent), []);
@@ -355,6 +369,40 @@ export function HomePage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <AdUnit placement="inContent" />
       </div>
+
+      {/* Latest Articles Section */}
+      {latestArticles.length > 0 && (
+        <section className="border-y border-slate-200/80 bg-sky-50/40 py-14 sm:py-16 dark:border-slate-800 dark:bg-slate-900/40">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-semibold tracking-wider text-purple-700 uppercase dark:text-purple-400">
+                  From the Blog
+                </p>
+                <h2 className="font-display mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+                  Latest Articles
+                </h2>
+                <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                  Practical guides on AI tools, privacy, online earning, tutorials, and web development.
+                </p>
+              </div>
+              <Link
+                to="/blog"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-purple-700 hover:text-purple-800 dark:text-purple-400 dark:hover:text-purple-300"
+              >
+                <span>View all articles</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {latestArticles.map((article) => (
+                <ArticleCard key={article.slug} article={article} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Frequently Asked Questions */}
       <section className="py-14 sm:py-16">

@@ -1,0 +1,262 @@
+{
+  "entities": {
+    "Article": {
+      "title": "Article",
+      "description": "A blog article published or drafted on ToolifyPro.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "description": "URL-safe unique identifier for the article.",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Headline of the article.",
+          "minLength": 3,
+          "maxLength": 180
+        },
+        "excerpt": {
+          "type": "string",
+          "description": "Short summary shown in listings and cards.",
+          "minLength": 10,
+          "maxLength": 420
+        },
+        "content": {
+          "type": "string",
+          "description": "Structured article body text.",
+          "minLength": 20,
+          "maxLength": 60000
+        },
+        "category": {
+          "type": "string",
+          "description": "Display category label.",
+          "enum": [
+            "AI Tools",
+            "Technology",
+            "Online Earning",
+            "Software Tutorials",
+            "Web Development"
+          ]
+        },
+        "categorySlug": {
+          "type": "string",
+          "description": "URL-safe category slug.",
+          "enum": [
+            "ai-tools",
+            "technology",
+            "online-earning",
+            "software-tutorials",
+            "web-development"
+          ]
+        },
+        "featuredImage": {
+          "type": "string",
+          "description": "HTTPS URL or local /src/assets/images/ path.",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "^(https://|/src/assets/images/).+"
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Display name of the article author.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the creator (immutable).",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "description": "Publication state.",
+          "enum": ["draft", "published"]
+        },
+        "metaTitle": {
+          "type": "string",
+          "description": "SEO meta title override.",
+          "maxLength": 160
+        },
+        "metaDescription": {
+          "type": "string",
+          "description": "SEO meta description override.",
+          "maxLength": 320
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 8 short topic tags."
+        },
+        "readTimeMinutes": {
+          "type": "integer",
+          "description": "Estimated reading time in minutes (1 to 120)."
+        },
+        "publishedDate": {
+          "type": "string",
+          "description": "Display publication date (YYYY-MM-DD) or empty for drafts.",
+          "maxLength": 10,
+          "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "excerpt",
+        "content",
+        "category",
+        "categorySlug",
+        "featuredImage",
+        "authorName",
+        "authorUid",
+        "status",
+        "metaTitle",
+        "metaDescription",
+        "tags",
+        "readTimeMinutes",
+        "publishedDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized ToolifyPro blog administrator record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "addedBy", "createdAt"]
+    },
+    "AdSettings": {
+      "title": "AdSettings",
+      "description": "Safe structured advertising configuration editable by admins.",
+      "type": "object",
+      "properties": {
+        "adsenseEnabled": { "type": "boolean" },
+        "adsensePublisherId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^(ca-pub-[0-9]{10,20})?$"
+        },
+        "showPlaceholders": { "type": "boolean" },
+        "networkLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "headerEnabled": { "type": "boolean" },
+        "homepageEnabled": { "type": "boolean" },
+        "blogSidebarEnabled": { "type": "boolean" },
+        "inArticleEnabled": { "type": "boolean" },
+        "belowArticleEnabled": { "type": "boolean" },
+        "footerEnabled": { "type": "boolean" },
+        "headerSlotId": { "type": "string", "maxLength": 40, "pattern": "^[0-9]{0,40}$" },
+        "homepageSlotId": { "type": "string", "maxLength": 40, "pattern": "^[0-9]{0,40}$" },
+        "blogSidebarSlotId": { "type": "string", "maxLength": 40, "pattern": "^[0-9]{0,40}$" },
+        "inArticleSlotId": { "type": "string", "maxLength": 40, "pattern": "^[0-9]{0,40}$" },
+        "belowArticleSlotId": { "type": "string", "maxLength": 40, "pattern": "^[0-9]{0,40}$" },
+        "footerSlotId": { "type": "string", "maxLength": 40, "pattern": "^[0-9]{0,40}$" },
+        "inArticleAfterParagraph": { "type": "integer" },
+        "nativeBannerEnabled": { "type": "boolean" },
+        "nativeBannerPlacement": {
+          "type": "string",
+          "enum": [
+            "headerBanner",
+            "homepageMiddle",
+            "blogSidebar",
+            "inArticle",
+            "belowArticle",
+            "footerBanner"
+          ]
+        },
+        "nativeBannerScriptUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^(https://.+)?$"
+        },
+        "nativeBannerContainerId": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "^[a-zA-Z0-9_\\-]{0,120}$"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "adsenseEnabled",
+        "adsensePublisherId",
+        "showPlaceholders",
+        "networkLabel",
+        "headerEnabled",
+        "homepageEnabled",
+        "blogSidebarEnabled",
+        "inArticleEnabled",
+        "belowArticleEnabled",
+        "footerEnabled",
+        "headerSlotId",
+        "homepageSlotId",
+        "blogSidebarSlotId",
+        "inArticleSlotId",
+        "belowArticleSlotId",
+        "footerSlotId",
+        "inArticleAfterParagraph",
+        "nativeBannerEnabled",
+        "nativeBannerPlacement",
+        "nativeBannerScriptUrl",
+        "nativeBannerContainerId",
+        "updatedBy",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Blog articles keyed by URL-safe slug. Public reads allowed only for published articles; full CRUD restricted to verified admins."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role grants containing PII (email); readable and writable only by admins."
+    },
+    "/adSettings/{configId}": {
+      "schema": { "$ref": "#/entities/AdSettings" },
+      "description": "Publicly readable advertising slot configuration (no secrets); writable only by verified admins."
+    }
+  }
+}

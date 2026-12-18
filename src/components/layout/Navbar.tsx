@@ -5,10 +5,10 @@ import { useTheme } from '../../context/ThemeContext';
 
 const NAV_LINKS = [
   { label: 'All Tools', to: '/tools' },
-  { label: 'Text & PDF', to: '/category/pdf-tools' },
+  { label: 'PDF Tools', to: '/category/pdf-tools' },
   { label: 'Image Tools', to: '/category/image-tools' },
+  { label: 'Blog', to: '/blog' },
   { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
 ];
 
 export function Navbar() {

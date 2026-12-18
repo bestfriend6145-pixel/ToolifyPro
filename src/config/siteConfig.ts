@@ -11,6 +11,9 @@ export type AdPlacementKey =
   | 'headerBanner'
   | 'homepageMiddle'
   | 'sidebarDesktop'
+  | 'blogSidebar'
+  | 'inArticle'
+  | 'belowArticle'
   | 'inContent'
   | 'footerBanner';
 
@@ -30,8 +33,8 @@ export const siteConfig = {
    * Google AdSense Configuration
    * ---------------------------------------------------------
    * To activate real Google AdSense ads:
-   * 1. Set `enabled: true`
-   * 2. Replace `publisherId` with your real AdSense Publisher ID (e.g. "ca-pub-1234567890123456")
+   * 1. Set `enabled: true` (or manage live in /admin -> Advertising)
+   * 2. Verify `publisherId` matches your AdSense Publisher ID
    * 3. Replace each `slotId` below with the corresponding Ad Unit ID from your AdSense dashboard.
    */
   adsense: {
@@ -49,7 +52,7 @@ export const siteConfig = {
       },
       homepageMiddle: {
         id: 'ad-homepage-middle',
-        label: 'Homepage Advertisement',
+        label: 'Homepage Banner Advertisement',
         slotId: '1000000002',
         format: 'horizontal',
         recommendedSize: '970 × 90 / Responsive',
@@ -62,6 +65,30 @@ export const siteConfig = {
         format: 'vertical',
         recommendedSize: '300 × 600 / 300 × 250',
         minHeightClass: 'min-h-[260px]',
+      },
+      blogSidebar: {
+        id: 'ad-blog-sidebar',
+        label: 'Blog Sidebar Advertisement',
+        slotId: '1000000006',
+        format: 'vertical',
+        recommendedSize: '300 × 600 / 300 × 250',
+        minHeightClass: 'min-h-[250px]',
+      },
+      inArticle: {
+        id: 'ad-in-article',
+        label: 'In-Article Advertisement',
+        slotId: '1000000007',
+        format: 'auto',
+        recommendedSize: 'Responsive In-Article',
+        minHeightClass: 'min-h-[110px]',
+      },
+      belowArticle: {
+        id: 'ad-below-article',
+        label: 'Below Article Advertisement',
+        slotId: '1000000008',
+        format: 'horizontal',
+        recommendedSize: '728 × 250 / Responsive',
+        minHeightClass: 'min-h-[120px]',
       },
       inContent: {
         id: 'ad-in-content',

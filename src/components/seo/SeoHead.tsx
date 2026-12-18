@@ -5,6 +5,9 @@ interface SeoHeadProps {
   title: string;
   description: string;
   canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  noIndex?: boolean;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -18,7 +21,15 @@ function setMetaTag(selector: string, attrName: string, attrValue: string, conte
   el.setAttribute('content', content);
 }
 
-export function SeoHead({ title, description, canonicalPath, structuredData }: SeoHeadProps) {
+export function SeoHead({
+  title,
+  description,
+  canonicalPath,
+  ogType = 'website',
+  ogImage,
+  noIndex = false,
+  structuredData,
+}: SeoHeadProps) {
   useEffect(() => {
     const fullTitle = title.includes(siteConfig.brand.name)
       ? title
@@ -32,9 +43,15 @@ export function SeoHead({ title, description, canonicalPath, structuredData }: S
     const canonicalUrl = `${origin}${path}`;
 
     setMetaTag('meta[name="description"]', 'name', 'description', description);
+    setMetaTag('meta[name="robots"]', 'name', 'robots', noIndex ? 'noindex, nofollow' : 'index, follow');
+    setMetaTag('meta[property="og:type"]', 'property', 'og:type', ogType);
     setMetaTag('meta[property="og:title"]', 'property', 'og:title', fullTitle);
     setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
     setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    if (ogImage) {
+      setMetaTag('meta[property="og:image"]', 'property', 'og:image', ogImage);
+      setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', ogImage);
+    }
     setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', fullTitle);
     setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
@@ -64,7 +81,7 @@ export function SeoHead({ title, description, canonicalPath, structuredData }: S
       const el = document.getElementById(scriptId);
       if (el) el.remove();
     };
-  }, [title, description, canonicalPath, structuredData]);
+  }, [title, description, canonicalPath, ogType, ogImage, noIndex, structuredData]);
 
   return null;
 }

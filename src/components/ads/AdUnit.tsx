@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { AdPlacementKey, siteConfig } from '../../config/siteConfig';
+import { useAdSettings } from '../../context/AdSettingsContext';
 import { NativeBannerAd } from './NativeBannerAd';
 
 interface AdUnitProps {
@@ -14,22 +15,50 @@ declare global {
 }
 
 export function AdUnit({ placement, className = '' }: AdUnitProps) {
-  const { adsense, nativeBanner } = siteConfig;
-  const slot = adsense.slots[placement];
+  const { settings } = useAdSettings();
+  const slot = siteConfig.adsense.slots[placement];
   const adPushedRef = useRef(false);
 
+  const placementEnabledMap: Record<AdPlacementKey, boolean> = {
+    headerBanner: settings.headerEnabled,
+    homepageMiddle: settings.homepageEnabled,
+    sidebarDesktop: settings.blogSidebarEnabled,
+    blogSidebar: settings.blogSidebarEnabled,
+    inArticle: settings.inArticleEnabled,
+    belowArticle: settings.belowArticleEnabled,
+    inContent: settings.homepageEnabled,
+    footerBanner: settings.footerEnabled,
+  };
+
+  const slotIdMap: Record<AdPlacementKey, string> = {
+    headerBanner: settings.headerSlotId || slot.slotId,
+    homepageMiddle: settings.homepageSlotId || slot.slotId,
+    sidebarDesktop: settings.blogSidebarSlotId || slot.slotId,
+    blogSidebar: settings.blogSidebarSlotId || slot.slotId,
+    inArticle: settings.inArticleSlotId || slot.slotId,
+    belowArticle: settings.belowArticleSlotId || slot.slotId,
+    inContent: settings.homepageSlotId || slot.slotId,
+    footerBanner: settings.footerSlotId || slot.slotId,
+  };
+
+  const isPlacementEnabled = placementEnabledMap[placement];
+  const activeSlotId = slotIdMap[placement];
+
   const isLiveConfigured =
-    adsense.enabled &&
-    adsense.publisherId &&
-    !adsense.publisherId.includes('XXXX');
+    settings.adsenseEnabled &&
+    Boolean(settings.adsensePublisherId) &&
+    !settings.adsensePublisherId.includes('XXXX') &&
+    Boolean(activeSlotId);
 
   const isNativeBannerSlot =
     !isLiveConfigured &&
-    nativeBanner.enabled &&
-    nativeBanner.placement === placement;
+    settings.nativeBannerEnabled &&
+    settings.nativeBannerPlacement === placement &&
+    Boolean(settings.nativeBannerScriptUrl) &&
+    Boolean(settings.nativeBannerContainerId);
 
   useEffect(() => {
-    if (!isLiveConfigured || adPushedRef.current) return;
+    if (!isPlacementEnabled || !isLiveConfigured || adPushedRef.current) return;
 
     const existingScript = document.querySelector<HTMLScriptElement>(
       'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'
@@ -38,7 +67,7 @@ export function AdUnit({ placement, className = '' }: AdUnitProps) {
       const script = document.createElement('script');
       script.async = true;
       script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(
-        adsense.publisherId
+        settings.adsensePublisherId
       )}`;
       script.crossOrigin = 'anonymous';
       document.head.appendChild(script);
@@ -48,15 +77,19 @@ export function AdUnit({ placement, className = '' }: AdUnitProps) {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
       adPushedRef.current = true;
     } catch {
-      // AdSense script not yet initialized or blocked by user extension
+      // AdSense script not yet initialized or blocked by browser extension
     }
-  }, [isLiveConfigured, adsense.publisherId]);
+  }, [isPlacementEnabled, isLiveConfigured, settings.adsensePublisherId]);
+
+  if (!isPlacementEnabled) {
+    return null;
+  }
 
   if (isNativeBannerSlot) {
     return (
       <NativeBannerAd
-        scriptSrc={nativeBanner.scriptSrc}
-        containerId={nativeBanner.containerId}
+        scriptSrc={settings.nativeBannerScriptUrl}
+        containerId={settings.nativeBannerContainerId}
         label={slot.label}
         minHeightClass={slot.minHeightClass}
         className={className}
@@ -64,7 +97,7 @@ export function AdUnit({ placement, className = '' }: AdUnitProps) {
     );
   }
 
-  if (!isLiveConfigured && !adsense.showMarkedAdSpacesWhenDisabled) {
+  if (!isLiveConfigured && !settings.showPlaceholders) {
     return null;
   }
 
@@ -85,8 +118,8 @@ export function AdUnit({ placement, className = '' }: AdUnitProps) {
           <ins
             className="adsbygoogle mt-1 block w-full"
             style={{ display: 'block' }}
-            data-ad-client={adsense.publisherId}
-            data-ad-slot={slot.slotId}
+            data-ad-client={settings.adsensePublisherId}
+            data-ad-slot={activeSlotId}
             data-ad-format={slot.format}
             data-full-width-responsive="true"
           />
@@ -96,7 +129,7 @@ export function AdUnit({ placement, className = '' }: AdUnitProps) {
               {slot.label}
             </p>
             <p className="text-xs text-slate-400 dark:text-slate-500">
-              Google AdSense Ready · {slot.recommendedSize}
+              {settings.networkLabel} Ready · {slot.recommendedSize}
             </p>
           </div>
         )}
