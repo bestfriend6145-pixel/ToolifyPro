@@ -51,14 +51,15 @@ export function AdUnit({ placement, className = '' }: AdUnitProps) {
     Boolean(activeSlotId);
 
   const isNativeBannerSlot =
-    !isLiveConfigured &&
     settings.nativeBannerEnabled &&
     settings.nativeBannerPlacement === placement &&
     Boolean(settings.nativeBannerScriptUrl) &&
     Boolean(settings.nativeBannerContainerId);
 
   useEffect(() => {
-    if (!isPlacementEnabled || !isLiveConfigured || adPushedRef.current) return;
+    if (!isPlacementEnabled || !isLiveConfigured || isNativeBannerSlot || adPushedRef.current) {
+      return;
+    }
 
     const existingScript = document.querySelector<HTMLScriptElement>(
       'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'
@@ -79,7 +80,7 @@ export function AdUnit({ placement, className = '' }: AdUnitProps) {
     } catch {
       // AdSense script not yet initialized or blocked by browser extension
     }
-  }, [isPlacementEnabled, isLiveConfigured, settings.adsensePublisherId]);
+  }, [isPlacementEnabled, isLiveConfigured, isNativeBannerSlot, settings.adsensePublisherId]);
 
   if (!isPlacementEnabled) {
     return null;
@@ -108,7 +109,11 @@ export function AdUnit({ placement, className = '' }: AdUnitProps) {
       className={`my-6 w-full select-none ${className}`}
     >
       <div
-        className={`flex flex-col items-center justify-center rounded-xl border border-dashed border-sky-200 bg-sky-50/50 px-4 py-3 text-center dark:border-slate-800 dark:bg-slate-900/60 ${slot.minHeightClass}`}
+        className={`flex flex-col items-center justify-center rounded-xl px-4 py-3 text-center ${
+          isLiveConfigured
+            ? 'border border-slate-200/70 bg-white dark:border-slate-800 dark:bg-slate-900/40'
+            : 'border border-dashed border-sky-200 bg-sky-50/50 dark:border-slate-800 dark:bg-slate-900/60'
+        } ${slot.minHeightClass}`}
       >
         <span className="text-[11px] font-medium tracking-wide text-slate-400 dark:text-slate-500">
           ADVERTISEMENT
